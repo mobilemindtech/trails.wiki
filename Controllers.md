@@ -14,6 +14,7 @@ namespace eval ::controllers  {
     constructor {args} {
     }
   }
+}
 ```
 
 ## Variable scaffold
