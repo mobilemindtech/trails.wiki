@@ -10,6 +10,7 @@ namespace import ::trails::controllers::Controller
 namespace eval ::controllers  {
   catch {
     oo::class create DummyController { 
+      next
       superclass Controller
     }
   }
@@ -18,11 +19,14 @@ namespace eval ::controllers  {
     constructor {args} {
       my variable scaffold route_prefix allowed_methods filters
     }
-
+    
+    # filter before execute action
     method enter {req} { return $req }
 
+    # filter after execute action
     method leave {req resp} {  return $resp } 
-    
+
+    # filter execute on error
     method recover {req err} { my render -body $err  }
   }
 }
